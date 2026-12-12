@@ -56,8 +56,8 @@ cd redis      && docker compose up -d --build   # Redis + один прогон 
 │   ├── docker-compose.yml  redis.conf
 │   ├── loadtest/               # ratelimit_load.py + Dockerfile
 │   └── scripts/                # show-config.sh, live-stat.sh, distributed.sh
-├── scripts/                    # screenshots.sh, term2png.py
-└── docs/img, docs/logs         # скриншоты и сырые логи эксперимента с DataNode
+├── scripts/                    # screenshots.sh, term2png.py, screencast.py
+└── docs/                       # img/ — скриншоты, logs/ — логи эксперимента с DataNode, screencast.mp4
 ```
 
 ---
@@ -369,4 +369,9 @@ bash scripts/distributed.sh                 # 3 генератора однов�
 
 ## Скринкаст
 
-Ссылка — в описании PR.
+[`docs/screencast.mp4`](docs/screencast.mp4) (~70 с, 1920×1080): по ~25 с на Hadoop (данные и блоки в HDFS,
+результат MapReduce и combiner, отказ DataNode), ClickHouse (таблица, пользователь, запросы) и Redis
+(настройки, нагрузка на rate limiter, три генератора). Ролик собран скриптом
+[`scripts/screencast.py`](scripts/screencast.py) из вывода команд, выполненных на поднятых стендах
+(команда видна в каждой сцене, сверху подпись — что на экране); вывод нагрузочного теста Redis воспроизводится
+по реальным таймстемпам, ускоренно в 4 раза.
